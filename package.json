@@ -20,17 +20,17 @@
 	},
 	"dependencies": {
 		"@carbon/react": "^1.121.0",
-		"@scalar/json-magic": "^0.21.1",
-		"@scalar/openapi-parser": "^0.29.26",
+		"@scalar/json-magic": "^0.23.1",
+		"@scalar/openapi-parser": "^0.29.29",
 		"ajv": "^8.20.0",
 		"frappe-react-sdk": "^1.17.1",
-		"jsonata": "^2.2.2",
+		"jsonata": "^2.3.0",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.4",
-		"@types/react": "^19.3.0",
+		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"frappe-types": "^16.7.1",
 		"oxfmt": "^0.79.0",
