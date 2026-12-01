@@ -21,6 +21,6 @@ jobs:
   docs:
     permissions:
       contents: read # checkout
-    uses: Avunu/site-docs/.github/workflows/check-docs.yml@3661d0691d653ac52e843d792bab8455d0733658 # 2026-11-18
+    uses: Avunu/site-docs/.github/workflows/check-docs.yml@5ca4f313a6a526997866b95d4fc20cdfcafff673 # 2026-11-18
     with:
       path: espresso-sync
