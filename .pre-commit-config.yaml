@@ -58,19 +58,19 @@ repos:
       - id: oxfmt
         name: oxfmt
         language: system
-        entry: yarn -s oxfmt
+        entry: pnpm exec oxfmt
         pass_filenames: false
         always_run: true
       - id: oxlint
         name: oxlint
         language: system
-        entry: yarn -s oxlint
+        entry: pnpm exec oxlint
         pass_filenames: false
         types_or: [javascript, jsx, ts, tsx, vue]
       - id: stylelint
         name: stylelint
         language: system
-        entry: yarn -s stylelint "espresso_sync/public/**/*.scss"
+        entry: pnpm exec stylelint "espresso_sync/public/**/*.scss"
         pass_filenames: false
         types: [scss]
       - id: zizmor
