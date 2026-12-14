@@ -20,11 +20,11 @@
 	},
 	"dependencies": {
 		"@carbon/react": "^1.122.1",
-		"@scalar/json-magic": "^0.24.2",
-		"@scalar/openapi-parser": "^0.29.33",
+		"@scalar/json-magic": "^0.24.4",
+		"@scalar/openapi-parser": "^0.29.35",
 		"ajv": "^8.20.0",
 		"frappe-react-sdk": "^1.17.1",
-		"jsonata": "^2.3.1",
+		"jsonata": "^2.3.3",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1"
 	},
