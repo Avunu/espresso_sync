@@ -1,0 +1,25 @@
+# pnpm 12 runs a dependency's install script only when it is allowed here. The scripts of the
+# @carbon and @ibm packages below are all `ibmtelemetry --config=telemetry.yml`, IBM's telemetry for its
+# packages (it reports npm dependency metrics to IBM). The app builds and runs without them, so they stay off.
+allowBuilds:
+  "@carbon/colors": false
+  "@carbon/feature-flags": false
+  "@carbon/grid": false
+  "@carbon/icon-helpers": false
+  "@carbon/icons-react": false
+  "@carbon/layout": false
+  "@carbon/motion": false
+  "@carbon/react": false
+  "@carbon/styles": false
+  "@carbon/themes": false
+  "@carbon/type": false
+  "@carbon/utilities": false
+  "@ibm/plex": false
+  "@ibm/plex-mono": false
+  "@ibm/plex-sans": false
+  "@ibm/plex-sans-arabic": false
+  "@ibm/plex-sans-devanagari": false
+  "@ibm/plex-sans-hebrew": false
+  "@ibm/plex-sans-thai": false
+  "@ibm/plex-sans-thai-looped": false
+  "@ibm/plex-serif": false
