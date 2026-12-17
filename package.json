@@ -16,7 +16,7 @@
 		"lint:py": "uv run --frozen --project tools ruff check . && uv run --frozen --project tools ruff format --check .",
 		"typecheck:py": "uv run --frozen --project tools ty check --python \"${FRAPPE_BENCH_ROOT:-.frappe-nix/bench}/env\"",
 		"ci:lint": "oxlint -c oxlint.react.json espresso_sync/www/espresso_sync/src",
-		"check": "yarn -s format:check && yarn -s lint && yarn -s lint:css && yarn -s typecheck && yarn -s test:unit"
+		"check": "pnpm -s run format:check && pnpm -s run lint && pnpm -s run lint:css && pnpm -s run typecheck && pnpm -s run test:unit"
 	},
 	"dependencies": {
 		"@carbon/react": "^1.122.1",
@@ -29,6 +29,14 @@
 		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
+		"@carbon/colors": "^11.63.0",
+		"@carbon/feature-flags": "^1.12.0",
+		"@carbon/grid": "^11.67.0",
+		"@carbon/layout": "^11.64.0",
+		"@carbon/motion": "^11.58.0",
+		"@carbon/styles": "^1.121.0",
+		"@carbon/themes": "^11.87.0",
+		"@carbon/type": "^11.72.0",
 		"@types/node": "^26.6.12",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
@@ -39,10 +47,15 @@
 		"stylelint-config-standard-scss": "^17.0.0",
 		"typescript": "^7.0.2"
 	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.29.0"
+		}
+	},
 	"engines": {
 		"node": ">=24"
 	},
-	"packageManager": "yarn@1.22.22",
 	"frappe": {
 		"major": "16",
 		"branch": "version-16"
