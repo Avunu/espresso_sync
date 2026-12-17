@@ -210,6 +210,30 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
+      '@carbon/colors':
+        specifier: ^11.63.0
+        version: 11.63.0
+      '@carbon/feature-flags':
+        specifier: ^1.12.0
+        version: 1.12.0
+      '@carbon/grid':
+        specifier: ^11.67.0
+        version: 11.67.0
+      '@carbon/layout':
+        specifier: ^11.64.0
+        version: 11.64.0
+      '@carbon/motion':
+        specifier: ^11.58.0
+        version: 11.58.0
+      '@carbon/styles':
+        specifier: ^1.121.0
+        version: 1.121.0
+      '@carbon/themes':
+        specifier: ^11.87.0
+        version: 11.87.0
+      '@carbon/type':
+        specifier: ^11.72.0
+        version: 11.72.0
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
