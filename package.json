@@ -19,9 +19,9 @@
 		"check": "pnpm -s run format:check && pnpm -s run lint && pnpm -s run lint:css && pnpm -s run typecheck && pnpm -s run test:unit"
 	},
 	"dependencies": {
-		"@carbon/react": "^1.122.1",
-		"@scalar/json-magic": "^0.24.4",
-		"@scalar/openapi-parser": "^0.29.35",
+		"@carbon/react": "^1.123.0",
+		"@scalar/json-magic": "^0.24.6",
+		"@scalar/openapi-parser": "^0.29.37",
 		"ajv": "^8.20.0",
 		"frappe-react-sdk": "^1.17.1",
 		"jsonata": "^2.3.3",
