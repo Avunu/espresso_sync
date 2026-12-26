@@ -24,6 +24,7 @@ from espresso_sync.tests.test_sync import (
 	make_spec,
 	make_transform,
 )
+from espresso_sync.tests.users import make_user
 from espresso_sync.utils import safe_fetch
 from espresso_sync.utils.safe_fetch import REQUEST_TIMEOUT, RateLimitedSession
 
@@ -32,20 +33,6 @@ DESK_USER = "es-desk-user@example.com"
 MANAGER_USER = "es-manager@example.com"
 DESK_ROLE = "Espresso Sync Test Desk Role"
 API = "https://api.example.invalid/v1"
-
-
-def make_user(email, roles=()):
-	if frappe.db.exists("User", email):
-		return frappe.get_doc("User", email)
-	return frappe.get_doc(
-		{
-			"doctype": "User",
-			"email": email,
-			"first_name": email.split("@")[0],
-			"send_welcome_email": 0,
-			"roles": [{"role": role} for role in roles],
-		}
-	).insert(ignore_permissions=True)
 
 
 def make_connection(
@@ -90,7 +77,9 @@ class TestEspressoSyncConnection(IntegrationTestCase):
 		self.connection = make_connection()
 		# a System Manager could share the Connection with someone; that must not
 		# be enough to sync it, or to change where its credentials go
-		share_doc("Espresso Sync Connection", self.connection.name, DESK_USER, read=1, write=1, notify=0)
+		share_doc(
+			"Espresso Sync Connection", self.connection.name, make_user(DESK_USER), read=1, write=1, notify=0
+		)
 
 	def tearDown(self):
 		frappe.set_user("Administrator")

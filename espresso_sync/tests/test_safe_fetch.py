@@ -209,7 +209,7 @@ class TestRequests(IntegrationTestCase):
 			rsps.add(responses.GET, elsewhere, json={})
 			safe_request("GET", f"{API}/x", credentials=SECRET, allowed_host="api.example.invalid")
 			self.assertEqual(rsps.calls[0].request.headers.get("Authorization"), SECRET["Authorization"])
-			self.assertTrue(rsps.calls[1].request.url.startswith("https://other.example.invalid/"))
+			self.assertTrue(str(rsps.calls[1].request.url).startswith("https://other.example.invalid/"))
 			self.assertNotIn("Authorization", rsps.calls[1].request.headers)
 
 	def test_no_allowed_host_no_credentials(self):
@@ -261,7 +261,7 @@ class TestRequests(IntegrationTestCase):
 			self.assertEqual(rsps.calls[1].request.method, "GET")
 			self.assertIsNone(rsps.calls[1].request.body)
 			self.assertEqual(rsps.calls[3].request.method, "POST")
-			self.assertEqual(json.loads(rsps.calls[3].request.body), {"a": 1})
+			self.assertEqual(json.loads(cast("bytes", rsps.calls[3].request.body)), {"a": 1})
 
 	def test_the_size_cap(self):
 		with responses.RequestsMock() as rsps:
