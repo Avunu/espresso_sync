@@ -946,7 +946,7 @@ class TestResync(SyncTestCase):
 
 	def test_the_action_answers_post_only(self):
 		# it writes: a GET would skip the CSRF check, and its changes are rolled back
-		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[esc.resync_action], ["POST"])
+		self.assertEqual(list(frappe.allowed_http_methods_for_whitelisted_func[esc.resync_action]), ["POST"])
 
 
 class TestSyncOnlyTab(SyncTestCase):

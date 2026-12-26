@@ -13,6 +13,7 @@ from frappe.website.serve import get_response
 from werkzeug.datastructures import Headers
 
 from espresso_sync import portal
+from espresso_sync.tests.users import make_user
 from espresso_sync.www.espresso_sync import index
 
 ROUTE = "/espresso_sync"
@@ -27,20 +28,6 @@ ASSETS = {
 	"espresso-sync.bundle.css": "/assets/espresso_sync/dist/css/espresso-sync.bundle.T3stH4sh.css",
 	"espresso-sync-eval.bundle.js": "/assets/espresso_sync/dist/js/espresso-sync-eval.bundle.T3stH4sh.js",
 }
-
-
-def make_user(email: str, roles: list[str]) -> str:
-	if not frappe.db.exists("User", email):
-		frappe.get_doc(
-			{
-				"doctype": "User",
-				"email": email,
-				"first_name": email.split("@")[0],
-				"send_welcome_email": 0,
-				"roles": [{"role": role} for role in roles],
-			}
-		).insert(ignore_permissions=True)
-	return email
 
 
 class TestPortalPage(IntegrationTestCase):
@@ -108,7 +95,7 @@ class TestPortalPage(IntegrationTestCase):
 		# which sends a signed-in user straight back here.
 		self.assertIn('href="/logout"', html)
 		self.assertIn("Sign out", html)
-		self.assertIn(self.outsider, html)
+		self.assertIn("es-portal-outsider@example.com", html)
 		# The app itself is never sent.
 		self.assertNotIn("portal_boot", html)
 		self.assertNotIn(ASSETS["espresso-sync.bundle.js"], html)

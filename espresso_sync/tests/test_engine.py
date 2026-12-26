@@ -13,7 +13,7 @@ from frappe.core.doctype.system_settings.system_settings import clear_system_set
 from frappe.tests import IntegrationTestCase
 
 from espresso_sync.sync import ensure_sync_fields
-from espresso_sync.tests.test_schema_api import make_user
+from espresso_sync.tests.users import make_user
 from espresso_sync.transform import engine
 
 CONNECTION = "ES Engine Test"
