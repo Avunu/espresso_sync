@@ -13,6 +13,7 @@ from frappe.tests import IntegrationTestCase
 
 from espresso_sync import sync
 from espresso_sync.api import links as api
+from espresso_sync.tests.users import make_user
 
 CONNECTION = "Espresso Sync Connection"
 SYNC_ID = "Espresso Sync ID"
@@ -22,20 +23,6 @@ MANAGER = "es-links-manager@example.com"
 OUTSIDER = "es-links-outsider@example.com"
 READS = ("list_links",)
 WRITES = ("add_link", "update_link", "forget_link", "delete_link")
-
-
-def make_user(email: str, roles: list[str]) -> str:
-	if not frappe.db.exists("User", email):
-		frappe.get_doc(
-			{
-				"doctype": "User",
-				"email": email,
-				"first_name": email.split("@")[0],
-				"send_welcome_email": 0,
-				"roles": [{"role": role} for role in roles],
-			}
-		).insert(ignore_permissions=True)
-	return email
 
 
 def make_connection(name: str) -> str:
@@ -102,7 +89,7 @@ class TestLinksEndpoints(IntegrationTestCase):
 		self.assertEqual(whitelisted, {*READS, *WRITES})
 		for name in WRITES:
 			self.assertEqual(
-				frappe.allowed_http_methods_for_whitelisted_func[getattr(api, name)], ["POST"], name
+				list(frappe.allowed_http_methods_for_whitelisted_func[getattr(api, name)]), ["POST"], name
 			)
 
 	def test_only_a_system_manager_may_call_any_of_them(self):

@@ -62,7 +62,9 @@ def set_forbidden_context(context: frappe._dict) -> None:
 	context.forbidden = True
 	context.title = _("Not permitted")
 	context.message = _("Espresso Sync is only for users with the {0} role.").format(_(PORTAL_ROLES[0]))
-	context.user = frappe.session.user
+	# Shown to the person, so their address: the ID is random on Frappe 17,
+	# which also sets context.user to it.
+	context.signed_in_as = frappe.db.get_value("User", frappe.session.user, "email")
 
 
 def set_portal_context(context: frappe._dict) -> None:

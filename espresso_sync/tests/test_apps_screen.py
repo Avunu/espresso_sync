@@ -5,7 +5,7 @@ import frappe
 import frappe.apps
 from frappe.tests import IntegrationTestCase
 
-from espresso_sync.tests.test_portal import make_user
+from espresso_sync.tests.users import make_user
 
 
 def apps_screen() -> dict[str, dict]:

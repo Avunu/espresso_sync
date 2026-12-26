@@ -12,6 +12,7 @@ from frappe.tests import IntegrationTestCase
 from frappe.utils import add_to_date, getdate, now_datetime
 
 from espresso_sync.api import logs as api
+from espresso_sync.tests.users import make_user
 
 CONNECTION = "Espresso Sync Connection"
 PULL_LOG = "Espresso Sync Pull Log"
@@ -21,20 +22,6 @@ MANAGER = "es-logs-manager@example.com"
 OUTSIDER = "es-logs-outsider@example.com"
 READS = ("failure_groups", "activity", "get_retention")
 WRITES = ("set_retention", "clear_logs")
-
-
-def make_user(email: str, roles: list[str]) -> str:
-	if not frappe.db.exists("User", email):
-		frappe.get_doc(
-			{
-				"doctype": "User",
-				"email": email,
-				"first_name": email.split("@")[0],
-				"send_welcome_email": 0,
-				"roles": [{"role": role} for role in roles],
-			}
-		).insert(ignore_permissions=True)
-	return email
 
 
 def make_connection(name: str) -> str:
@@ -133,7 +120,7 @@ class TestLogsEndpoints(IntegrationTestCase):
 		self.assertEqual(whitelisted, {*READS, *WRITES})
 		for name in WRITES:
 			self.assertEqual(
-				frappe.allowed_http_methods_for_whitelisted_func[getattr(api, name)], ["POST"], name
+				list(frappe.allowed_http_methods_for_whitelisted_func[getattr(api, name)]), ["POST"], name
 			)
 
 	def test_only_a_system_manager_may_call_any_of_them(self):

@@ -30,6 +30,7 @@ from espresso_sync.tests.test_sync import (
 	add_shot,
 	make_connection,
 )
+from espresso_sync.tests.users import make_user
 
 DESK_USER = "es-connection-api-desk@example.com"
 MANAGER_USER = "es-connection-api-manager@example.com"
@@ -47,20 +48,6 @@ MUTATIONS = {
 	"reset_shot",
 	"delete_connection",
 }
-
-
-def make_user(email: str, roles: tuple[str, ...] = ()) -> str:
-	if not frappe.db.exists("User", email):
-		frappe.get_doc(
-			{
-				"doctype": "User",
-				"email": email,
-				"first_name": email.split("@")[0],
-				"send_welcome_email": 0,
-				"roles": [{"role": role} for role in roles],
-			}
-		).insert(ignore_permissions=True)
-	return email
 
 
 def add_log(
@@ -161,11 +148,12 @@ class TestAccess(ConnectionApiTestCase):
 		for name in self.endpoints():
 			methods = frappe.allowed_http_methods_for_whitelisted_func[getattr(api, name)]
 			with self.subTest(endpoint=name):
-				self.assertEqual(methods, ["POST"] if name in MUTATIONS else ["GET"])
+				# Frappe 17 adds QUERY, a GET with a body, wherever GET is allowed
+				self.assertEqual(set(methods) - {"QUERY"}, {"POST"} if name in MUTATIONS else {"GET"})
 
 	def test_only_a_system_manager(self):
 		# a share is not enough, as for the Connection itself
-		share_doc(api.CONNECTION, self.connection, DESK_USER, read=1, write=1, notify=0)
+		share_doc(api.CONNECTION, self.connection, make_user(DESK_USER), read=1, write=1, notify=0)
 		with (
 			responses.RequestsMock() as rsps,
 			patch.object(frappe, "enqueue") as enqueue,

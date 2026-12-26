@@ -17,6 +17,7 @@ from espresso_sync.espresso_sync.doctype.espresso_sync_api_spec.espresso_sync_ap
 	EspressoSyncAPISpec,
 )
 from espresso_sync.tests.egress import public_dns
+from espresso_sync.tests.users import make_user
 
 FIXTURES = Path(__file__).parent / "fixtures" / "openapi"
 WEBSITE_USER = "es-schema-website@example.com"
@@ -25,20 +26,6 @@ MANAGER_USER = "es-schema-manager@example.com"
 DESK_ROLE = "Espresso Sync Schema Test Desk Role"
 CONNECTION = "ES Schema API Test"
 SPEC_URL = "https://api.example.invalid/openapi.yaml"
-
-
-def make_user(email, roles=()):
-	if not frappe.db.exists("User", email):
-		frappe.get_doc(
-			{
-				"doctype": "User",
-				"email": email,
-				"first_name": email.split("@")[0],
-				"send_welcome_email": 0,
-				"roles": [{"role": role} for role in roles],
-			}
-		).insert(ignore_permissions=True)
-	return email
 
 
 def fixture_text(name: str) -> str:
@@ -81,7 +68,7 @@ class TestSchemaEndpoints(IntegrationTestCase):
 		for name in (f"{CONNECTION} - Payments", "Other", "ES Standalone Shop"):
 			frappe.delete_doc(api.SPEC, name, force=True, ignore_missing=True)
 		self.spec = api.save_spec(as_json("composition.yaml"), "Payments", connection=CONNECTION)["name"]
-		share_doc(api.SPEC, self.spec, DESK_USER, read=1, write=1, notify=0)
+		share_doc(api.SPEC, self.spec, make_user(DESK_USER), read=1, write=1, notify=0)
 
 	def tearDown(self):
 		frappe.set_user("Administrator")
