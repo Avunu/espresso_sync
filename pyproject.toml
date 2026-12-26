@@ -23,9 +23,15 @@ frappe = ">=16.0.0,<17.0.0"
 
 [tool.frappe-nix]
 schema = 1
-profile = "github:Avunu/frappe-standards-profile/main"
+profile = "github:Avunu/frappe-standards-profile/release"
 frappe-major = 16
+integration-branch = "version-16-hotfix"
 siblings = []
+
+# Merged pull requests are carried to develop, the Frappe 17 line.
+[tool.frappe-nix.ports]
+enable = true
+to = ["develop"]
 
 [tool.frappe-nix.listing]
 # Off for now: with publish on, every release would open a registry pull request (release.yml,
