@@ -1,5 +1,15 @@
 # Changelog
 
+## [16.4.1](https://github.com/Avunu/espresso_sync/compare/v16.4.0...v16.4.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([#81](https://github.com/Avunu/espresso_sync/issues/81)) ([e5a544f](https://github.com/Avunu/espresso_sync/commit/e5a544fd395d6db34323e4e4fd57a56544376d49))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([#85](https://github.com/Avunu/espresso_sync/issues/85)) ([2a4f2bc](https://github.com/Avunu/espresso_sync/commit/2a4f2bce508f4ac767e57c8491413da8d83c8de4))
+* **deps:** bump the production group with 2 updates ([#82](https://github.com/Avunu/espresso_sync/issues/82)) ([bc8063b](https://github.com/Avunu/espresso_sync/commit/bc8063bdd249f6c303dbfbab6d135c7146e0e73d))
+* **deps:** bump the production group with 3 updates ([#75](https://github.com/Avunu/espresso_sync/issues/75)) ([9ef2b32](https://github.com/Avunu/espresso_sync/commit/9ef2b32362738241ac7655ae3eac5ca166bd0fb8))
+
 ## [16.4.0](https://github.com/Avunu/espresso_sync/compare/v16.3.0...v16.4.0) (2026-11-21)
 
 
