@@ -55,7 +55,7 @@ def datetime_argument(value: str, label: str) -> datetime:
 		parsed = None
 	if not isinstance(parsed, datetime):
 		frappe.throw(_("{0} is not a date or a time: {1}").format(label, str(value)[:100]))
-	return cast("datetime", parsed)
+	return parsed
 
 
 def since_argument(since: str | None) -> datetime | None:
