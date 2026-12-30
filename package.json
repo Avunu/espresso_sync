@@ -22,7 +22,7 @@
 		"@carbon/react": "^1.123.0",
 		"@scalar/json-magic": "^0.24.7",
 		"@scalar/openapi-parser": "^0.29.38",
-		"ajv": "^8.20.0",
+		"ajv": "^8.21.0",
 		"frappe-react-sdk": "^1.17.1",
 		"jsonata": "^2.3.3",
 		"react": "^19.3.1",
