@@ -1,6 +1,6 @@
 [project]
 name = "espresso_sync"
-authors = [{ name = "Avunu LLC", email = "mail@avu.nu" }]
+authors = [{ name = "Avunu LLC", email = "mail@avunu.net" }]
 description = "Two-way REST API sync: JSONata transforms checked against OpenAPI and DocTypes"
 requires-python = ">=3.14"
 license = { text = "MIT" }
