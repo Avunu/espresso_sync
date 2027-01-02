@@ -65,7 +65,7 @@ bench --site <site> install-app espresso_sync
 
 - Documentation: [docs.avunu.net/espresso-sync/](https://docs.avunu.net/espresso-sync/)
 - Bug reports and questions: [GitHub issues](https://github.com/Avunu/espresso_sync/issues)
-- E-mail: <mail@avu.nu>
+- E-mail: <mail@avunu.net>
 
 <!-- frappe-nix:end support -->
 
