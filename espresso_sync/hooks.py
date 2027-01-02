@@ -5,7 +5,7 @@ app_name = "espresso_sync"
 app_title = "Espresso Sync"
 app_publisher = "Avunu LLC"
 app_description = "Two-way REST API sync: JSONata transforms checked against OpenAPI and DocTypes"
-app_email = "mail@avu.nu"
+app_email = "mail@avunu.net"
 app_license = "MIT"
 
 add_to_apps_screen = [
