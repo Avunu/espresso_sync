@@ -1,5 +1,13 @@
 # Changelog
 
+## [16.4.2](https://github.com/Avunu/espresso_sync/compare/v16.4.1...v16.4.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** bump ajv from 8.20.0 to 8.21.0 in the production group ([#106](https://github.com/Avunu/espresso_sync/issues/106)) ([62b9214](https://github.com/Avunu/espresso_sync/commit/62b92149c3ca2098f6e2b723b44dad15d5e2376a))
+* **deps:** bump Avunu/site-docs/.github/workflows/check-docs.yml ([#102](https://github.com/Avunu/espresso_sync/issues/102)) ([a602e03](https://github.com/Avunu/espresso_sync/commit/a602e03b4aab4f2fa06b2d74e54c184a56994e22))
+
 ## [16.4.1](https://github.com/Avunu/espresso_sync/compare/v16.4.0...v16.4.1) (2026-12-26)
 
 
